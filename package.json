@@ -1,0 +1,20 @@
+{
+    "name": "whatsapp-ai-crm",
+    "version": "1.0.0",
+    "description": "WhatsApp AI CRM with multi-agent support",
+    "private": true,
+    "workspaces": [
+        "backend",
+        "frontend"
+    ],
+    "scripts": {
+        "dev:backend": "cd backend && npm run start:dev",
+        "dev:frontend": "cd frontend && npm run dev",
+        "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+        "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
+        "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}
